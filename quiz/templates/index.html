@@ -12,7 +12,13 @@
             <div class="quizes">
                 {% for quiz in quizes %}
                 <div class="quiz">
-                    <h2>{{ quiz.name }}</h2>
+                    <div class="quiz__thumbnail">
+                        <img src="{{ quiz.thumbnail }}" alt="{{ quiz.name }}">
+                    </div>
+                    <h2 class="quiz__title">{{ quiz.name }}</h2>
+                    {% if quiz.description %}
+                        <p class="quiz__description">{{ quiz.description }}</p>
+                    {% endif %}
                 </div>
             {% endfor %}
             </div>

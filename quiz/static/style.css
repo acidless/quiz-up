@@ -2,6 +2,13 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    color: var(--text-color);
+}
+
+html {
+    --text-color: #373737;
+    ---border-color: #acacac;
 }
 
 .container {
@@ -9,4 +16,43 @@
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+.search {
+    margin-bottom: 2rem;
+}
+
+.quizes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.quiz {
+    padding: 0.5rem;
+    border: 1px solid var(---border-color);
+    border-radius: 1rem;
+}
+
+.quiz__thumbnail {
+    height: 10rem;
+    margin-bottom: 1rem;
+}
+
+.quiz__thumbnail img {
+    height: 100%;
+    width: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+.quiz__title {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.quiz__description {
+    font-size: 1rem;
+    font-weight: lighter;
 }

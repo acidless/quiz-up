@@ -7,6 +7,7 @@ class Quiz(models.Model):
     name = models.CharField(max_length=64)
     slug = models.SlugField(max_length=200, unique=True, blank=True)
     description = models.TextField(max_length=2048, null=True)
+    thumbnail = models.ImageField(upload_to='quiz_thumbnails/', default='quiz_thumbnails/thumb.jpg', blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
