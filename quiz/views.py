@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import Q, Count
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views import View
@@ -8,7 +8,10 @@ from quiz.models import Quiz
 class Quizes(View):
     def get(self, request):
         search = request.GET.get('search', '')
-        quizes = Quiz.objects.all()
+
+        quizes = Quiz.objects.annotate(
+            question_count=Count('questions')
+        ).prefetch_related('questions')
 
         if search:
             quizes = quizes.filter(

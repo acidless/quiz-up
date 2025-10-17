@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Home{% endblock title %}
 {% block main %}
     <section>
@@ -19,6 +20,10 @@
                     {% if quiz.description %}
                         <p class="quiz__description">{{ quiz.description }}</p>
                     {% endif %}
+                    <div class="quiz__questions">
+                        <img src="{% static "/images/question.svg" %}" alt="">
+                        <p>{{ quiz.question_count }} Questions</p>
+                    </div>
                 </div>
             {% endfor %}
             </div>
